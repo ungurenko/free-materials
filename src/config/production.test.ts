@@ -7,11 +7,14 @@ import { siteConfig } from "@/config/site";
 const productionUrl = "https://free.ungurenko.ru";
 
 describe("production discovery files", () => {
-  it("publishes only the approved canonical URL", () => {
+  it("publishes only the approved canonical URLs", () => {
     expect(sitemap()).toEqual([
       expect.objectContaining({
         url: productionUrl,
         priority: 1,
+      }),
+      expect.objectContaining({
+        url: `${productionUrl}/expert`,
       }),
     ]);
     expect(robots()).toEqual(

@@ -34,7 +34,7 @@ export interface ImprovementPrompt {
 
 export const pageCopy = {
   header: {
-    brand: "Стартовый набор",
+    brand: "Бесплатные материалы",
     telegram: "Telegram",
   },
   hero: {
@@ -124,7 +124,7 @@ export const pageCopy = {
     },
   },
   footer: {
-    brand: "Стартовый набор для\u00A0вайб-кодинга",
+    brand: "Бесплатные материалы Александра Унгуренко",
     telegram: "Telegram",
     note: "Возможности и лимиты нейросетей могут меняться.",
   },

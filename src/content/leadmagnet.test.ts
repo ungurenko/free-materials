@@ -11,7 +11,7 @@ import {
 
 describe("leadmagnet content", () => {
   it("uses the approved concise copy on the first screen", () => {
-    expect(pageCopy.header.brand).toBe("Стартовый набор");
+    expect(pageCopy.header.brand).toBe("Бесплатные материалы");
     expect(pageCopy.hero.eyebrow).toBe("Бесплатный стартовый набор");
     expect(pageCopy.hero.lead).toBe(
       "11 готовых промптов, чтобы без опыта в\u00A0коде собрать первый сайт, веб-приложение или Telegram-бота и\u00A0довести его до\u00A0рабочей версии.",
