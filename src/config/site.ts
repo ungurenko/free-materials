@@ -28,6 +28,15 @@ interface PromoMedia {
 interface PromoBannerConfig {
   enabled: boolean;
   id: string;
+  launch: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    buttonLabel: string;
+    price: string;
+    access: string;
+    extra: string;
+  };
   eyebrow: string;
   title: string;
   description: string;
@@ -65,7 +74,7 @@ interface SiteConfig {
 export const siteConfig: SiteConfig = {
   siteName: "Стартовый набор для вайб-кодинга",
   siteDescription:
-    "10 готовых промптов, чтобы без опыта в коде собрать первый сайт или веб-приложение и довести его до рабочей версии.",
+    "11 готовых промптов, чтобы собрать первый сайт, приложение или Telegram-бота с помощью ИИ и доработать результат.",
   siteUrl: "https://free.ungurenko.ru",
   socialPreviewImage: "/social-preview.png",
   socialPreviewAlt:
@@ -84,6 +93,15 @@ export const siteConfig: SiteConfig = {
   promoBanner: {
     enabled: true,
     id: "vibes-course",
+    launch: {
+      eyebrow: "Курс по вайб-кодингу с нуля",
+      title: "ВАЙБС",
+      description: "За пять шагов вы запустите лендинг и веб‑сервис с помощью ИИ. На вопросы в Telegram лично отвечает Александр Унгуренко.",
+      buttonLabel: "Посмотреть курс",
+      price: "9.990₽",
+      access: "Доступ навсегда",
+      extra: "Подписка на ИИ оплачивается отдельно, до 20 $ в месяц.",
+    },
     eyebrow: "Следующий шаг — ВАЙБС",
     title: "Пройдите тот же путь на\u00A0двух своих проектах",
     description:

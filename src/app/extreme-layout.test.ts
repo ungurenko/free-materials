@@ -29,12 +29,12 @@ describe("extreme interface conditions", () => {
   });
 
   it("allows narrow Hero and resource actions to wrap without widening cards", () => {
-    const hero = readSource("components/Hero.tsx");
+    const hero = readSource("components/hero/Computer.module.css");
     const resources = readSource("components/leadmagnet/ResourcesSection.tsx");
 
-    expect(hero).toContain('className="relative z-10 min-w-0');
-    expect(hero).not.toContain("min-w-[310px]");
-    expect(hero).toContain("whitespace-normal");
+    expect(hero).toContain("repeat(2, 1fr)");
+    expect(hero).toContain("flex-direction: column");
+    expect(hero).not.toContain("white-space: nowrap");
     expect(resources).toContain("min-w-0");
     expect(resources).toContain("h-auto min-h-11");
     expect(resources).toContain("whitespace-normal");

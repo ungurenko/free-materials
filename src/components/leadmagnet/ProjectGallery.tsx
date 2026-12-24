@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { projects, howToUseSteps, pageCopy, type Project } from "@/content/leadmagnet";
 import { sparkBurst } from "@/lib/celebrate";
 import { copyText } from "@/lib/copy";
@@ -24,7 +24,7 @@ function ProjectCover({ project }: { project: Project }) {
   );
 }
 
-export default function ProjectGallery() {
+export default function ProjectGallery({ children }: { children?: ReactNode }) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [copyStatus, setCopyStatus] = useState("");
   const lastFocusedElement = useRef<HTMLElement | null>(null);
@@ -49,7 +49,17 @@ export default function ProjectGallery() {
   }, []);
 
   useEffect(() => {
-    const syncFromLocation = () => setActiveId(getProjectIdFromHash(window.location.hash, projectIds));
+    const syncFromLocation = () => {
+      const id = getProjectIdFromHash(window.location.hash, projectIds);
+      if (!id) {
+        setActiveId(null);
+      } else if (modal.current?.open) {
+        setActiveId(id);
+      } else {
+        // A hero link can open the same dialog as a gallery card.
+        openProject(id, false);
+      }
+    };
     syncFromLocation();
     window.addEventListener("popstate", syncFromLocation);
     window.addEventListener("hashchange", syncFromLocation);
@@ -58,7 +68,7 @@ export default function ProjectGallery() {
       window.removeEventListener("hashchange", syncFromLocation);
       window.clearTimeout(copyTimer.current);
     };
-  }, []);
+  }, [openProject]);
 
   useEffect(() => {
     if (!activeProject) return;
@@ -134,7 +144,7 @@ export default function ProjectGallery() {
 
   return (
     <>
-      <div className="project-grid mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" onPointerMove={tiltCard} onPointerLeave={resetTilt}>
+      {children ?? <div className="project-grid mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" onPointerMove={tiltCard} onPointerLeave={resetTilt}>
         {projects.map((project) => (
           <button
             key={project.id}
@@ -160,7 +170,7 @@ export default function ProjectGallery() {
             </span>
           </button>
         ))}
-      </div>
+      </div>}
 
       {activeProject && (
         <dialog

@@ -1,9 +1,15 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { pageCopy } from "@/content/leadmagnet";
 import { siteConfig } from "@/config/site";
 import { IconSpark, IconTelegram } from "./icons";
 
 export default function Header() {
+  const pathname = usePathname();
+  if (pathname === "/") return null;
+
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-milk/85 backdrop-blur-xl shadow-[0_8px_30px_-18px_rgba(38,40,31,0.25)]">
       <div className="container-x flex min-h-16 items-center justify-between gap-4 py-2">
