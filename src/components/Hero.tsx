@@ -27,7 +27,7 @@ export default function Hero() {
           <h1 id="screen-title">Вайб-кодинг <br /><span>с нуля<svg viewBox="0 0 310 20" fill="none" preserveAspectRatio="none" aria-hidden>
             <path d="M5 15Q104 -6 277 8Q292 9 304 11L258 16" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
           </svg></span></h1>
-          <p>Соберите первый сайт, приложение или бота с&nbsp;помощью ИИ. Внутри — {projects.length + improvementPrompts.length} готовых промптов для&nbsp;старта и&nbsp;доработки.</p>
+          <p>Я собрал {projects.length + improvementPrompts.length} готовых промптов для&nbsp;сайтов, приложений и&nbsp;ботов. На&nbsp;примерах покажу, что написать ИИ и&nbsp;где он может ошибиться.</p>
         </div>
         <div className={s.actions}>
           <a href="#projects">Выбрать проект <IconArrowRight /></a>

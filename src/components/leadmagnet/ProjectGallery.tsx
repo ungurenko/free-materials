@@ -215,6 +215,18 @@ export default function ProjectGallery({ children }: { children?: ReactNode }) {
                 <div className="mt-3 flex flex-wrap gap-2">{activeProject.services.map((service) => <span key={service} className="rounded-full border border-line bg-milk px-3 py-1.5 text-sm text-ink-soft">{service}</span>)}</div>
               </section>
 
+              <section className="mt-7 border-t border-line pt-6">
+                <h3 className="font-display text-base font-semibold text-ink">{copy.howToUseTitle}</h3>
+                <ol className="mt-3 space-y-3">
+                  {howToUseSteps(activeProject).map((step, index) => (
+                    <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
+                      <span className="grid size-6 shrink-0 place-items-center rounded-full bg-moss-900 font-mono text-[0.625rem] text-lime-300">{index + 1}</span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+
               {activeProject.examples.length > 0 && (
                 <section className="mt-7 border-t border-line pt-6">
                   <h3 className="font-display text-base font-semibold text-ink">{copy.examplesTitle}</h3>
@@ -225,16 +237,8 @@ export default function ProjectGallery({ children }: { children?: ReactNode }) {
               <section className="mt-7 border-t border-line pt-6">
                 <h3 className="font-display text-base font-semibold text-ink">{copy.promptTitle}</h3>
                 <div className="mt-3 overflow-hidden rounded-2xl border border-line bg-code-surface">
-                  <div className="border-b border-line bg-paper/80 px-4 py-3">
-                    <span className="font-mono text-xs uppercase tracking-[0.1em] text-ink-faint">{copy.promptLabel}</span>
-                  </div>
                   <pre className="overflow-x-auto whitespace-pre-wrap break-words px-4 py-5 font-mono text-[0.78125rem] leading-[1.72] text-ink/85 sm:px-6 sm:text-[0.8125rem]">{activeProject.prompt}</pre>
                 </div>
-              </section>
-
-              <section className="mt-7 border-t border-line pt-6">
-                <h3 className="font-display text-base font-semibold text-ink">{copy.howToUseTitle}</h3>
-                <ol className="mt-3 space-y-3">{howToUseSteps.map((step, index) => <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-moss-900 font-mono text-[0.625rem] text-lime-300">{index + 1}</span><span>{step}</span></li>)}</ol>
               </section>
             </div>
           </section>

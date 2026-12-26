@@ -13,19 +13,19 @@ const destinations = [
   {
     key: "youtube", title: "Уроки и эфиры", platform: "YouTube",
     detail: "Бесплатные видео о вайб‑кодинге на YouTube",
-    caption: "Смотрите, как собирать сайты и ботов с ИИ.",
+    caption: "На уроках и в эфире показываю, как собираю сайты и ботов с ИИ.",
     subject: "Уроки и прямые эфиры", Symbol: IconYoutube,
   },
   {
     key: "ideaBot", title: "Пять идей для проекта", platform: "Бот в Telegram",
     detail: "Опишите свою нишу боту в Telegram",
-    caption: "Получите пять идей для вашей ниши.",
+    caption: "Расскажите боту, чем занимаетесь. Он предложит пять идей для проекта.",
     subject: "Пять идей для вашей ниши", Symbol: IconSpark,
   },
   {
     key: "telegram", title: "Промпты и разборы", platform: "Канал в Telegram",
     detail: "Telegram-канал Александра Унгуренко",
-    caption: "Читайте новые промпты и разборы проектов.",
+    caption: "Здесь я публикую новые промпты и разбираю проекты.",
     subject: "Новые промпты и разборы", Symbol: IconTelegram,
   },
 ] as const;

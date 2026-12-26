@@ -18,7 +18,7 @@ const short = ["Ошибки", "Телефон", "Дизайн", "Простот
 const names = ["Исправить ошибки", "Адаптировать под телефон", "Улучшить дизайн", "Упростить интерфейс", "Проверить результат"];
 const number = (i: number) => String(i + 1).padStart(2, "0");
 const checklistKey = "vibeCodingRefinements:v1";
-const instructions = "Отправляйте промпты по одному в тот же чат. Проверяйте результат после каждого ответа.";
+const instructions = "Отправляйте промпты по одному в тот же чат. После каждой правки проверяйте, не сломалось ли что-нибудь. Даже если вы всего лишь попросили перекрасить кнопку «Рассчитать», нажмите на неё и сверьте сумму.";
 
 function StepIcon({ index }: { index: number }) {
   const paths = [
@@ -108,7 +108,7 @@ export function KeyPanel() {
   };
   return <section className={s.section + " " + s.keys} aria-labelledby="improvement-prompts-title" onKeyDown={onKey}>
     <div className={s.center}>
-      <Heading>Доработайте <Mark>проект</Mark></Heading>
+      <Heading>Что <Mark>доработать?</Mark></Heading>
       <div className={s.keyboard} ref={keyboard} role="group" aria-label="Пять промптов для доработки">
         {prompts.map((prompt, i) => <button type="button" key={prompt.id} aria-pressed={i === steps.index}
           aria-label={number(i) + " " + prompt.title + (steps.copied.includes(i) ? ". Скопировано" : "")}

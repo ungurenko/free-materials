@@ -74,7 +74,7 @@ interface SiteConfig {
 export const siteConfig: SiteConfig = {
   siteName: "Стартовый набор для вайб-кодинга",
   siteDescription:
-    "11 готовых промптов, чтобы собрать первый сайт, приложение или Telegram-бота с помощью ИИ и доработать результат.",
+    "Попробуйте шесть проектов прямо на странице. Для каждого я подготовил промпт, по которому ИИ соберёт первую версию. Ещё пять пригодятся для доработки.",
   siteUrl: "https://free.ungurenko.ru",
   socialPreviewImage: "/social-preview.png",
   socialPreviewAlt:
@@ -96,7 +96,7 @@ export const siteConfig: SiteConfig = {
     launch: {
       eyebrow: "Курс по вайб-кодингу с нуля",
       title: "ВАЙБС",
-      description: "За пять шагов вы запустите лендинг и веб‑сервис с помощью ИИ. На вопросы в Telegram лично отвечает Александр Унгуренко.",
+      description: "На курсе вы с помощью ИИ запустите два проекта. Сначала свой лендинг, потом веб‑сервис. Если застрянете, пишите мне в Telegram. Отвечаю сам.",
       buttonLabel: "Посмотреть курс",
       price: "9.990₽",
       access: "Доступ навсегда",

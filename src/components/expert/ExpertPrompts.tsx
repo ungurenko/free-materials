@@ -6,8 +6,9 @@ import type { ExpertSection } from "@/content/expertBase";
 import { sparkBurst } from "@/lib/celebrate";
 import { copyText } from "@/lib/copy";
 
-const COPIED = "Промпт скопирован. Вставь его в ChatGPT или Claude";
-const COPY_FAILED = "Не получилось скопировать. Выдели текст промпта вручную";
+const COPIED = "Скопировано. Вставь в чат и заполни «Обо мне»";
+const INSTRUCTION_COPIED = "Скопировано. Вставь текст в инструкции проекта";
+const COPY_FAILED = "Не удалось скопировать. Выдели текст и скопируй вручную";
 
 // Вкладка хранится в адресе: /expert#zayavki открывает «Заявки», ссылкой можно поделиться.
 const subscribeHash = (onChange: () => void) => {
@@ -22,9 +23,13 @@ export default function ExpertPrompts({ sections }: { sections: ExpertSection[] 
   const [status, setStatus] = useState("");
   const timer = useRef<number | undefined>(undefined);
   const active = sections.find((s) => s.id === hash) ?? sections[0];
+  const isAssistant = active.id === "pomoshnik";
+  const label = isAssistant ? "инструкцию" : "промпт";
 
   useEffect(() => {
-    if (sections.some((s) => s.id === window.location.hash.slice(1))) {
+    const sectionId = window.location.hash.slice(1);
+    if (sections.some((s) => s.id === sectionId)) {
+      document.getElementById(`tab-${sectionId}`)?.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
       document.getElementById("prompts")?.scrollIntoView();
     }
     return () => window.clearTimeout(timer.current);
@@ -43,7 +48,7 @@ export default function ExpertPrompts({ sections }: { sections: ExpertSection[] 
     if (copied) sparkBurst(trigger);
     else setOpenNumbers((open) => (open.includes(number) ? open : [...open, number]));
     setCopiedNumber(copied ? number : 0);
-    setStatus(copied ? COPIED : COPY_FAILED);
+    setStatus(copied ? (isAssistant ? INSTRUCTION_COPIED : COPIED) : COPY_FAILED);
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
       setStatus("");
@@ -54,7 +59,7 @@ export default function ExpertPrompts({ sections }: { sections: ExpertSection[] 
   return (
     <section id="prompts" className="container-x scroll-mt-24 pt-12 sm:pt-16" aria-labelledby="prompts-title">
       <h2 id="prompts-title" className="font-display text-[1.65rem] font-semibold leading-tight tracking-[-0.015em] text-ink sm:text-[2.15rem]">
-        30 промптов в 5 разделах
+        Выбери задачу
       </h2>
 
       <div className="-mx-4 mt-6 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0" role="tablist" aria-label="Разделы базы">
@@ -70,7 +75,7 @@ export default function ExpertPrompts({ sections }: { sections: ExpertSection[] 
                 aria-selected={selected}
                 aria-controls={`panel-${s.id}`}
                 onClick={() => selectTab(s.id)}
-                className={`min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition ${selected ? "border-moss-950 bg-moss-950 text-on-dark" : "border-line bg-paper text-ink hover:border-lime-400 hover:bg-lime-100"}`}
+                className={`min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition ${selected ? "border-moss-950 bg-moss-950 text-on-dark dark:border-lime-400" : "border-line bg-paper text-ink hover:border-lime-400 hover:bg-lime-100"}`}
               >
                 {s.title}
                 <span className={`ms-2 font-mono text-xs ${selected ? "text-lime-300" : "text-ink-faint"}`}>{s.prompts.length}</span>
@@ -96,11 +101,11 @@ export default function ExpertPrompts({ sections }: { sections: ExpertSection[] 
                   <h3 className="min-w-0 font-display text-[1.0625rem] font-semibold leading-snug text-ink">{p.title}</h3>
                 </div>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-soft">
-                  <span className="font-semibold text-ink">Когда нужен:</span> {p.when}
+                  {p.when}
                 </p>
                 {p.howToUse && (
                   <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">
-                    <span className="font-semibold text-ink">Как использовать:</span> {p.howToUse}
+                    {p.howToUse}
                   </p>
                 )}
 
@@ -114,7 +119,7 @@ export default function ExpertPrompts({ sections }: { sections: ExpertSection[] 
                   <button
                     type="button"
                     onClick={(event) => handleCopy(p.number, p.text, event.currentTarget)}
-                    aria-label={`Скопировать промпт: ${p.title}`}
+                    aria-label={`Скопировать ${label}: ${p.title}`}
                     className="btn-primary h-auto min-h-11 w-full px-5 py-2.5 text-sm sm:w-fit"
                   >
                     {copied ? <IconCheck className="size-4" /> : <IconCopy className="size-4" />}
@@ -127,7 +132,7 @@ export default function ExpertPrompts({ sections }: { sections: ExpertSection[] 
                     aria-controls={`prompt-${p.number}`}
                     className="btn-ghost h-auto min-h-11 w-full px-5 py-2.5 text-sm sm:w-fit"
                   >
-                    {open ? "Скрыть промпт" : "Показать промпт"}
+                    {open ? "Скрыть" : "Показать"} {label}
                     <IconArrowRight className={`size-4 shrink-0 transition-transform ${open ? "-rotate-90" : "rotate-90"}`} />
                   </button>
                 </div>

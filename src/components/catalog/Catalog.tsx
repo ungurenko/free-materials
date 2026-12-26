@@ -86,7 +86,7 @@ export function ConsolePicker() {
         <div className={s.heading}>
           <Stage />
           <h2 id="projects-title">Что <Mark>соберём?</Mark></h2>
-          <p>Выберите проект и попробуйте его в работе.</p>
+          <p aria-live="polite">{current.cardDescription}</p>
         </div>
         <div className={s.menu} role="tablist" aria-label="Примеры проектов" aria-orientation="vertical">
           {projects.map((p, index) =>

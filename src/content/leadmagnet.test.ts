@@ -93,7 +93,17 @@ describe("leadmagnet content", () => {
     expect(checklistItems[9]).toBe("результат можно показать другому человеку");
     expect(safetyRules.items).toHaveLength(8);
     expect(safetyRules.items.at(-1)).toBe("сведения, публикация которых может причинить вред.");
-    expect(howToUseSteps).toHaveLength(3);
+  });
+
+  it("gives each project a distinct check between setup and troubleshooting", () => {
+    const checks = projects.map((project) => {
+      const steps = howToUseSteps(project);
+      expect(steps).toHaveLength(3);
+      expect(steps[1]).toEqual(project.check);
+      expect(steps[1].trim()).not.toBe("");
+      return steps[1];
+    });
+    expect(new Set(checks).size).toBe(projects.length);
   });
 
   it("presents improvement prompts as a dedicated next step", () => {
@@ -172,7 +182,7 @@ describe("leadmagnet content", () => {
       improvementPrompts,
       safetyRules,
       checklistItems,
-      howToUseSteps,
+      howToUseSteps: projects.map(howToUseSteps),
     }).join("\n");
 
     expect(allCopy).not.toMatch(/\bпромт(?:а|е|ом|у|ы|ов|ами|ах)?\b/iu);
