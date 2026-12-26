@@ -1,98 +1,86 @@
-# Вайб-кодинг с нуля
+# Бесплатные материалы Александра Унгуренко
 
-Публичный лид-магнит Александра Унгуренко: пять готовых промптов, с которыми можно собрать первый сайт или веб-сервис с помощью ИИ.
+**[Вайб-кодинг с нуля](https://free.ungurenko.ru/) · [База промптов для эксперта](https://free.ungurenko.ru/expert)**
 
-Production: [free.ungurenko.ru](https://free.ungurenko.ru)
+На сайте можно выбрать задачу, посмотреть пример и скопировать готовый промпт. Саму задачу выполняет ИИ в чате, куда ты вставишь текст.
 
-## Стек
+## 🧭 Какой ссылкой поделиться
 
-- **Next.js 16** (App Router, статический экспорт)
-- **React 19**
-- **TypeScript** (strict mode)
-- **Tailwind CSS 4**
-- **Zod** (валидация контента)
-- **Vercel Analytics**
-- **Railway + Caddy** (деплой статического сайта)
-- **Cloudflare Web Analytics** (статистика посещений)
+| Что нужно человеку | Куда отправить |
+| --- | --- |
+| Собрать первый проект | [Выбрать из шести примеров](https://free.ungurenko.ru/#projects) — лендинг, калькулятор, квиз, генератор идей, трекер или Telegram-бот |
+| Сразу открыть конкретный промпт | [Калькулятор стоимости](https://free.ungurenko.ru/#calculator) или [бот для заявок](https://free.ungurenko.ru/#telegram-bot). Для других проектов открой промпт и скопируй адрес из браузера |
+| Улучшить результат | [Пять промптов для доработки](https://free.ungurenko.ru/#improvement-prompts-title). Отправляй их по одному в тот же чат |
+| Подготовить пост, ответ клиенту или ИИ-помощника | [30 промптов в пяти разделах](https://free.ungurenko.ru/expert). Можно дать ссылку прямо на вкладку [«Заявки и клиенты»](https://free.ungurenko.ru/expert#zayavki) |
+| Посмотреть программу ВАЙБС | [Пять шагов курса](https://free.ungurenko.ru/#vibes-course) |
 
-## Быстрый старт
+## ✏️ Как обновить материалы
 
-```bash
-npm install
-npm run dev
-```
+Текст можно поручить Codex или Claude Code. Укажи ссылку, нужный фрагмент и ожидаемый результат.
 
-Локальный адрес: `http://localhost:3000`.
+> На странице /expert в разделе «Заявки и клиенты» обнови промпт № 12 «Ответ на „дорого“». Добавь вариант ответа без скидки. Сохрани номер и ссылку на раздел. Проверь, что новый текст попадает в буфер обмена, и покажи разницу до публикации.
 
-## Структура проекта
+Посещаемость смотри в [Cloudflare](https://dash.cloudflare.com/) → **Web Analytics** → **free.ungurenko.ru**. В **Paths** сравнивай `/` и `/expert`, в **Referrers** смотри источники переходов. Часть адреса после `#` выбирает проект или вкладку внутри страницы.
 
-```text
-src/
-├── app/                 # страницы, SEO, sitemap, robots и social preview
-├── components/          # интерфейс сайта
-├── config/site.ts       # домен, автор, ссылки и SEO
-├── content/leadmagnet.ts # проекты, промпты и тексты
-└── lib/                 # копирование, URL-состояние и social preview
-public/images/         # фото автора, обложки и баннер
-```
+## 🛠️ Локальный запуск
 
-## Конфигурация
+Для разработки подойдёт Node.js 22 с npm. Эту версию используют [проверки GitHub](.github/workflows/ci.yml) и [Docker](Dockerfile). Ключи ИИ и база данных для запуска не нужны.
 
-Основные данные сайта находятся в `src/config/site.ts`: production-домен, SEO, автор, соцсети и баннер. Контент лид-магнита редактируется в `src/content/leadmagnet.ts`.
-
-Базовая веб-аналитика подключена через Vercel Analytics. Cloudflare Web Analytics включается
-и настраивается в `src/config/site.ts`; сайт статический, поэтому конфигурация добавляется во время сборки.
-
-## Деплой на Railway
-
-Сайт работает по адресу [https://free.ungurenko.ru](https://free.ungurenko.ru).
-
-Railway собирает проект через `Dockerfile`. Next.js создаёт статическую версию сайта в папке
-`out/`, после чего Caddy раздаёт готовые файлы и отвечает `ok` по адресу `/health`.
-
-Домен `free.ungurenko.ru` направлен на Railway через DNS-запись в Cloudflare.
-
-## Статистика Cloudflare Web Analytics
-
-Для `free.ungurenko.ru` создан отдельный сайт в Cloudflare Web Analytics. Счётчик подключён
-в `src/app/layout.tsx`, а его настройка хранится в `src/config/site.ts`.
-
-### Как открыть статистику
-
-1. Откройте [Cloudflare Dashboard](https://dash.cloudflare.com/) и войдите в аккаунт Александра.
-2. В левом меню выберите **Web Analytics**.
-3. Откройте сайт **free.ungurenko.ru**.
-4. В правом верхнем углу выберите нужный период: последние сутки, неделю или месяц.
-
-В отчёте доступны:
-
-- **Visits** — количество посещений;
-- **Page views** — сколько страниц просмотрели;
-- **Referrers** — откуда пришли посетители;
-- **Paths** — какие страницы смотрели;
-- страны, устройства, браузеры и операционные системы;
-- скорость загрузки и показатели Core Web Vitals.
-
-Новые посещения могут появляться в отчёте с задержкой в несколько минут. Техническую нагрузку
-сайта — процессор, память, сеть и ответы сервера — нужно смотреть отдельно в метриках Railway.
-
-## Проверки
+В корне свежей копии выполни одну команду.
 
 ```bash
-npm test
-npm run typecheck
-npm run lint
-npm run build
+npm ci && npm run dev
 ```
 
-Готовая статическая версия появляется в `out/`. Для локального просмотра: `npx serve out`.
+Открой [главную](http://localhost:3000/) и [базу эксперта](http://localhost:3000/expert). Для повторного запуска достаточно `npm run dev`. Если порт занят, возьми адрес из терминала.
 
-## Деплой
+## 🗺️ Карта проекта для Codex и Claude Code
 
-Основной сайт публикуется в Railway из ветки `main` через `Dockerfile` и Caddy.
-Конфигурация Vercel сохраняет перенаправление со старого адреса
-`free-materials.vercel.app` на `https://free.ungurenko.ru`.
+Начни с [AGENTS.md](AGENTS.md) и нужного раздела `node_modules/next/dist/docs/01-app/` после установки зависимостей. Проект использует Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 и CSS-модули. Путь `@/` ведёт в `src/`.
 
-## Лицензия
+Состав главной определяет [src/app/page.tsx](src/app/page.tsx). В файлах есть несколько вариантов одних и тех же блоков. Перед правкой проверь, какой компонент страница действительно выводит.
 
-Материалы можно брать, применять и делиться ссылкой с коллегами.
+| Задача | Где менять |
+| --- | --- |
+| Первый экран и случайный выбор | [Hero.tsx](src/components/Hero.tsx) |
+| Тексты шести проектов, инструкции и сервисы | `projects`, `pageCopy`, `services` в [leadmagnet.ts](src/content/leadmagnet.ts) |
+| Выбор проекта, интерактивный пример и окно промпта | [ConsolePicker](src/components/catalog/Catalog.tsx) → [Result](src/components/showcase/Examples.tsx) → [ProjectGallery](src/components/leadmagnet/ProjectGallery.tsx) |
+| Пять промптов для доработки | `improvementPrompts` в [leadmagnet.ts](src/content/leadmagnet.ts) и клавиши [KeyPanel](src/components/refinement/Refinement.tsx) |
+| Цена, кнопка и программа ВАЙБС | `promoBanner.launch` и `promoBanner.url` в [site.ts](src/config/site.ts), шаги `route` в [LaunchCourse](src/components/course/Course.tsx) |
+| YouTube, бот с идеями и Telegram-канал | Адреса в `socials` в [site.ts](src/config/site.ts), подписи в [CartridgeLinks](src/components/more/MoreLinks.tsx) |
+| База эксперта | [Тексты](src/content/expert-base.md) → [разбор Markdown](src/content/expertBase.ts) → [страница](src/app/expert/page.tsx) → [вкладки и копирование](src/components/expert/ExpertPrompts.tsx) |
+| Копирование на обеих страницах | [copy.ts](src/lib/copy.ts) |
+| Домен, автор, превью и аналитика | [site.ts](src/config/site.ts), [layout.tsx](src/app/layout.tsx) и [social-preview.png](public/social-preview.png). У `/expert` свои заголовок и описание |
+
+### Что сохранить при правках
+
+- **Ссылки на проекты.** Значение `projects[].id` открывает окно по адресу вида `/#calculator`. Для нового проекта проверь также `labels` в каталоге, [значок](src/components/hero/Common.tsx), пример и [тесты контента](src/content/leadmagnet.test.ts).
+- **Формат базы эксперта.** Раздел начинается с `##`, карточка с `### 12. Название`. Обязательны строка `Когда нужен:` и текст в блоке из трёх обратных кавычек. Строка `Как использовать:` необязательна. Отдельная строка `---` завершает разбор. При переименовании раздела обнови `SECTION_IDS`, сохрани его адрес и проверь [тест базы](src/content/expertBase.test.ts).
+- **Количество промптов.** При добавлении или удалении карточек сверь числа в текстах, описаниях страниц и тестах. Сейчас на главной 6 стартовых и 5 для доработки, на `/expert` ещё 30.
+- **Статическая сборка.** [Next.js](next.config.ts) создаёт готовые файлы в `out/`. Правь исходники. Папки `.next/`, `out/` и файл `next-env.d.ts` создаёт Next.js.
+
+## ✅ Как проверить изменения
+
+Запусти проверки в том же порядке, что и на GitHub.
+
+```bash
+npm run typecheck && npm run lint && npm test && npm run build
+```
+
+Для сборки нужен доступ к Google Fonts. После сборки проверь `out/index.html` и `out/expert.html`. Команда `npm start` вызывает `next start`, который несовместим со статическим экспортом.
+
+Для изменений интерфейса пройди затронутый сценарий на телефоне и компьютере.
+
+- На [главной](http://localhost:3000/#projects) выбери калькулятор, измени параметры примера и открой промпт. Скопируй его, вставь в текстовый редактор и закрой окно клавишей Esc. Проверь [прямую ссылку](http://localhost:3000/#calculator) после перезагрузки.
+- В блоке доработки переключи клавишу и сверь скопированный текст с выбранным шагом.
+- Открой [«Заявки и клиенты»](http://localhost:3000/expert#zayavki), раскрой промпт № 12 и проверь копирование. Переключи вкладку и обнови страницу. Выбор должен сохраниться в адресе.
+
+## 🚀 Публикация и диагностика
+
+Отправка в `main` может запустить публикацию на Railway. [Dockerfile](Dockerfile) собирает сайт, [Caddy](Caddyfile) раздаёт `out/` и отвечает `ok` на [запрос проверки сервера](https://free.ungurenko.ru/health). Старый адрес `free-materials.vercel.app` перенаправляется на основной домен через [vercel.json](vercel.json).
+
+После публикации проверь обе страницы, загрузку стилей и работу кнопок. Если страница открывается без оформления или зависает, используй [инструкцию по Railway и Cloudflare](docs/RAILWAY-CLOUDFLARE-RUNBOOK.md). [Скрипт диагностики](scripts/check-production-sites.mjs) проверяет сразу три сайта Александра.
+
+---
+
+Материалы можно применять в своих проектах и делиться ссылками с коллегами.
